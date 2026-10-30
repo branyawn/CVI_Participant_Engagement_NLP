@@ -1,0 +1,20 @@
+#Hide raw data
+data/*.csv
+
+#Python stuff
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+#ENV stuff
+.env
+.env.*
+
+#virtual env stuff
+.venv/
+venv/
+
+#editor stuff
+.vscode/
+.DS_Store
+Thumbs.db
