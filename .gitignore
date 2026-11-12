@@ -18,3 +18,9 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Google API credentials and tokens
+.secrets/
+credentials.json
+client_secret*.json
+token.json
