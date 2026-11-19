@@ -1,5 +1,6 @@
 #Hide raw data
 data/*.csv
+outputs/
 
 #Python stuff
 __pycache__/
