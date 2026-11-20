@@ -1,6 +1,9 @@
 
 from config import load_source_config
 
+import csv
+from pathlib import Path
+
 from drive_client import (
     get_drive_service,
     get_file_metadata,
@@ -29,6 +32,35 @@ def load_source(service, file_id: str) -> tuple[list[str], list[dict]]:
     headers = get_csv_headers(csv_content)
     records = get_csv_records(csv_content)
     return headers, records
+
+
+def save_dataset(records: list[dict], output_path: Path):
+    """Export standardized records to a CSV file."""
+
+    # Prevent creating an empty dataset.
+    if not records:
+        raise ValueError("No records available for export.")
+
+    # Create the destination directory if it doesn't exist.
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Define the standardized output schema.
+    fieldnames = list(LEGACY_FIELD_MAP.keys()) + ["source_system"]
+
+    # Open the file for writing.
+    with output_path.open(
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=fieldnames
+        )
+
+        writer.writeheader()
+        writer.writerows(records)
 
 
 def main():
@@ -73,6 +105,24 @@ def main():
     # Combine dataset records
     combined = legacy_std + enterprise_std
     print("Combined records:", len(combined))
+
+    # Validate that both mappings produce the same fields.
+    assert set(LEGACY_FIELD_MAP) == set(ENTERPRISE_FIELD_MAP)
+
+    # Define the destination file.
+    project_root = Path(__file__).resolve().parent.parent
+    output_path = (
+        project_root
+        / "data"
+        / "private"
+        / "combined_case_notes.csv"
+    )
+
+    # Export the standardized records.
+    save_dataset(combined, output_path)
+    print("PASS: Combined dataset exported.")
+    print("Output:", output_path)
+
 
 if __name__ == "__main__":
     main()

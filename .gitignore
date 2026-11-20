@@ -1,6 +1,6 @@
 #Hide raw data
 data/*.csv
-outputs/
+data/private/
 
 #Python stuff
 __pycache__/

@@ -1,0 +1,86 @@
+
+--- LEGACY ---
+Original records: 201088
+Original columns: 42
+Case Note records: 201088
+Populated columns: 42
+Retained column names:
+  - form.date_of_contact__attempted_contact #keep
+  - form.attempted_or_successful #keep
+  - form.type_of_contact #keep
+  - form.focus_of_contact #keep
+  - form.name_of_program_site #keep
+  - formid #keep
+  - form.participantID #keep
+  - number
+  - form.if_attempted_how_many_times
+  - form.possible_reason_for_missed_contact_select_all_that_apply
+  - form.did_the_interaction_occur_outside_the_target_area
+  - form.target_area_occured_text
+  - form.location_of_in-person_contact
+  - form.additional_notes #keep
+  - form.site_code
+  - form.total_successful_contacts
+  - form.total_attempted_contacts
+  - form.total_case_notes_submitted
+  - completed_time
+  - started_time
+  - username #keep
+  - received_on
+  - form_link
+  - hq_user
+  - form.case.@case_id
+  - form.commcare_usercase.case.@case_id
+  - form.case.update.name_of_program_site
+  - form.possible_reason_for_missed_contact_select_all_that_apply1
+  - form.type_of_contact1
+  - form.focus_of_contact1
+  - form.location_of_in-person_contact1
+  - form.target_area_occured
+  - form.default_label
+  - form.case.update.ReasonMissedContact
+  - form.case.update.ContactType
+  - form.case.update.ContactFocus
+  - form.case.update.TimesAttempted
+  - form.case.update.LocationInPersonContact
+  - form.case.update.CaseNotesNotes
+  - form.case.update.program_site_name
+  - source_file
+  - source_sheet
+
+--- ENTERPRISE ---
+Original records: 331799
+Original columns: 490
+Case Note records: 100846
+Populated columns: 30
+Retained column names:
+  - domain
+  - case_id_raw #keep
+  - case_type 
+  - case_name
+  - owner_id
+  - date_opened
+  - last_modified
+  - server_last_modified
+  - indexed_on
+  - closed
+  - date_closed
+  - properties_Program_Site_Name #keep
+  - properties_Username #keep
+  - properties_Attempted #keep
+  - properties_Case_Notes #keep
+  - properties_Date_of_Case_Note #keep
+  - properties_Focus_of_contact #keep
+  - properties_Type_of_contact #keep
+  - properties_Participant_ID #keep
+  - properties_Location_of_contact
+  - project_space
+  - id
+  - ingested_at
+  - properties_old_caseid
+  - properties_old_closed_by_username
+  - properties_old_closed_date
+  - properties_old_last_modified_date
+  - indices_parent_case_id
+  - indices_parent_case_type
+  - indices_parent_relationship
